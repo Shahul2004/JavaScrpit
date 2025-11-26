@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Result</title>
+</head>
+<body>
+  <h2>Student Marks Result</h2>
+
+  Tamil: <input type="number" id="tamil"><br><br>
+  English: <input type="number" id="english"><br><br>
+  Maths: <input type="number" id="maths"><br><br>
+  Science: <input type="number" id="science"><br><br>
+  Social: <input type="number" id="social"><br><br>
+
+  <button onclick="showResult()">Submit</button><br><br>
+
+  Total: <input type="text" id="total" readonly><br><br>
+  Average: <input type="text" id="average" readonly><br><br>
+  Result: <input type="text" id="result" readonly><br><br>
+
+  <script>
+    function showResult() {
+      var tamil = parseInt(document.getElementById("tamil").value);
+      var english = parseInt(document.getElementById("english").value);
+      var maths = parseInt(document.getElementById("maths").value);
+      var science = parseInt(document.getElementById("science").value);
+      var social = parseInt(document.getElementById("social").value);
+
+      var total = tamil + english + maths + science + social;
+      var average = total / 5;
+      var result = "";
+
+      // Using only if conditions
+      if (tamil < 35 || english < 35 || maths < 35 || science < 35 || social < 35) {
+        result = "Fail";
+      }
+
+      else (tamil >= 35 && english >= 35 && maths >= 35 && science >= 35 && social >= 35) {
+        result = "Pass";
+      }
+
+      document.getElementById("total").value = total;
+      document.getElementById("average").value = average;
+      document.getElementById("result").value = result;
+    }
+  </script>
+</body>
+</html>
